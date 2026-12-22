@@ -76,7 +76,25 @@ Other quick customisations:
 
 ## Deploying
 
-The site is deployed with **GitHub Pages** from this repository (`ishukumar9671/ishukumar9671.github.io`).
+The site is deployed in two places:
+
+| Host | URL | How it updates |
+| --- | --- | --- |
+| **Vercel** | https://portfolio-ten-phi-ppiqnzmpnw.vercel.app | Manual CLI deploy from this folder (see below). |
+| **GitHub Pages** | https://ishukumar9671.github.io/ | Automatically on every push to `main`. |
+
+### Vercel
+
+Deployed from this folder with the Vercel CLI:
+
+```powershell
+cd E:\potfoliyo\portfolio
+npx vercel@latest deploy --prod
+```
+
+Or connect the GitHub repo once in the Vercel dashboard (Project → Settings → Git) for automatic deploys on every push.
+
+### GitHub Pages
 
 Any change you push to `main` goes live at https://ishukumar9671.github.io/ in a minute or two:
 
@@ -86,7 +104,7 @@ git commit -m "Update copy"
 git push
 ```
 
-Because it is a static site, it also works on Netlify, Cloudflare Pages or Vercel with zero configuration — just point them at this folder.
+Because it is a static site, it also works on Netlify or Cloudflare Pages with zero configuration - just point them at this folder.
 
 ---
 
