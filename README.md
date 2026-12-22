@@ -54,13 +54,15 @@ Open `app.js` and edit the config block at the very top — that is the single s
 ```js
 var PROFILE = {
   name: 'Ishu Saini',
-  handle: 'ishu_saini_9671',
+  handle: 'bakhedex',
   dmBase: 'https://ig.me/m/',
   profileBase: 'https://www.instagram.com/'
 };
 ```
 
-The static links in `index.html` are only fallbacks for visitors with JavaScript disabled. Search and replace `ishu_saini_9671` in `index.html` too if you want those to match.
+The static links in `index.html` are only fallbacks for visitors with JavaScript disabled. Search and replace `bakhedex` in `index.html` too if you want those to match.
+
+**Email:** `bakhedex@gmail.com` appears as the secondary contact option (contact card, footer and the ISHU.AI answer). Search and replace `bakhedex@gmail.com` in `index.html` and `app.js` to change it.
 
 Other quick customisations:
 

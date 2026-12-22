@@ -866,6 +866,9 @@ html.is-ready .hero-tagline, html.is-ready .hero-desc, html.is-ready .hero-cta, 
 .ig-card > p { font-size: 14.5px; line-height: 1.62; color: var(--muted-light); }
 .ig-profile-link { align-self: center; font-size: 13px; font-weight: 600; color: var(--red); border-bottom: 1px dashed rgba(201, 39, 29, 0.45); padding-bottom: 2px; transition: color 0.3s, border-color 0.3s; }
 .ig-profile-link:hover { color: var(--ink); border-color: var(--ink); }
+.ig-card > .ig-email { text-align: center; font-size: 12.5px; line-height: 1.4; margin-top: -4px; }
+.ig-email a { color: var(--ink); font-weight: 600; border-bottom: 1px solid rgba(20, 14, 11, 0.28); padding-bottom: 1px; transition: color 0.3s, border-color 0.3s; overflow-wrap: anywhere; }
+.ig-email a:hover { color: var(--red); border-color: var(--red); }
 .contact-alt { display: flex; flex-direction: column; gap: 12px; }
 .contact-alt-label { font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.16em; color: var(--red); }
 .contact-alt ol { display: flex; flex-direction: column; gap: 9px; counter-reset: alt; }

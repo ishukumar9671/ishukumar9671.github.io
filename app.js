@@ -10,7 +10,7 @@
      --------------------------------------------------------------- */
   var PROFILE = {
     name: 'Ishu Saini',
-    handle: 'ishu_saini_9671',
+    handle: 'bakhedex',
     dmBase: 'https://ig.me/m/',
     profileBase: 'https://www.instagram.com/'
   };
@@ -34,10 +34,10 @@
     var walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT, null);
     var node;
     while ((node = walker.nextNode())) {
-      if (node.nodeValue && node.nodeValue.indexOf('ishu_saini_9671') !== -1) {
+      if (node.nodeValue && node.nodeValue.indexOf('bakhedex') !== -1) {
         var parent = node.parentNode && node.parentNode.nodeName;
         if (parent === 'SCRIPT' || parent === 'STYLE') continue;
-        node.nodeValue = node.nodeValue.split('ishu_saini_9671').join(PROFILE.handle);
+        node.nodeValue = node.nodeValue.split('bakhedex').join(PROFILE.handle);
       }
     }
   });
@@ -1072,7 +1072,7 @@
   var input = $('#botInput');
   if (!bot || !launcher || !panel || !messages) return;
 
-  var IG_DM = h.IG_DM || 'https://ig.me/m/ishu_saini_9671';
+  var IG_DM = h.IG_DM || 'https://ig.me/m/bakhedex';
   var isOpen = false;
   var greeted = false;
   var busy = false;
@@ -1174,7 +1174,7 @@
     {
       id: 'hire',
       re: /\bhire\b|\bcontact\b|\bdm\b|instagram|\breach\b|\btalk\b|\bbook\b|\bcall\b|email|message/i,
-      reply: "Fastest way to reach the real human: **DM @ishu_saini_9671 on Instagram** — Ishu reads and replies to his own DMs.\n\nOr use the Project Brief-o-Matic in the 'Start a project' section: it builds a ready-to-send brief for you.",
+      reply: "Fastest way to reach the real human: **DM @bakhedex on Instagram** — Ishu reads and replies to his own DMs.\n\nPrefer email? **bakhedex@gmail.com** works too. Or use the Project Brief-o-Matic in the 'Start a project' section: it builds a ready-to-send brief for you.",
       quick: ['Pricing?', 'How does it work?']
     }
   ];
