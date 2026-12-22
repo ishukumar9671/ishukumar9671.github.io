@@ -1,0 +1,956 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0e0b0a" />
+  <title>Ishu Saini — Web Developer, Video Editor, Clipper &amp; AI Automation Studio</title>
+  <meta name="description" content="Ishu Saini builds websites that convert, edits that retain, clips that travel and AI automations that work while you sleep. One creative partner for web, video, clipping, AI services and automations." />
+  <meta property="og:title" content="Ishu Saini — One Creator. Five Weapons." />
+  <meta property="og:description" content="Websites, videos, clips, AI services & automations — built to make your brand impossible to scroll past." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ishukumar9671.github.io/" />
+  <meta property="og:site_name" content="Ishu Saini" />
+  <meta property="og:image" content="https://ishukumar9671.github.io/assets/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Ishu Saini portfolio hero - hooded anime character, maple leaves, vermilion seal and bold ISHU SAINI title" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ishu Saini - One Creator. Five Weapons." />
+  <meta name="twitter:description" content="Websites, videos, clips, AI services &amp; automations - built to make your brand impossible to scroll past." />
+  <meta name="twitter:image" content="https://ishukumar9671.github.io/assets/og-cover.jpg" />
+  <link rel="canonical" href="https://ishukumar9671.github.io/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c9271d'/%3E%3Crect x='6' y='6' width='52' height='52' rx='10' fill='none' stroke='%23f7edda' stroke-width='3'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23f7edda' font-family='serif'%3E%E0%A4%87%3C/text%3E%3C/svg%3E" />
+  <script>
+    // Preloader only when JS is available and motion is welcome.
+    (function () {
+      try {
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduce && !sessionStorage.getItem('ishu_seen_intro')) {
+          document.documentElement.classList.add('is-loading');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Shared SVG defs (rough seal filter + gradients) -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="sealRough" x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035 0.06" numOctaves="2" seed="8" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="sealRoughSoft" x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04 0.07" numOctaves="2" seed="3" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <linearGradient id="sealGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#e54832" />
+        <stop offset="0.55" stop-color="#c9271d" />
+        <stop offset="1" stop-color="#96160f" />
+      </linearGradient>
+      <filter id="grainFilter">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Film grain overlay -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Film-style intro loader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-top">
+        <span>ISHU.SAINI PRODUCTIONS</span>
+        <span>REEL 01 / 2026</span>
+      </div>
+      <div class="preloader-seal seal">
+        <svg class="seal-bg" viewBox="0 0 200 200" aria-hidden="true">
+          <rect x="10" y="10" width="180" height="180" rx="28" fill="url(#sealGrad)" filter="url(#sealRough)" />
+          <rect x="24" y="24" width="152" height="152" rx="20" fill="none" stroke="#f7edda" stroke-width="6" filter="url(#sealRough)" opacity="0.92" />
+        </svg>
+        <span class="seal-glyph">इ</span>
+      </div>
+      <div class="preloader-title">ISHU<em>SAINI</em></div>
+      <div class="preloader-bar"><span id="preloaderFill"></span></div>
+      <div class="preloader-meta">
+        <span>LOADING THE GOOD STUFF</span>
+        <span id="preloaderPct">00</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom cursor -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- Scroll progress -->
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="Ishu Saini — home">
+        <span class="brand-seal seal seal--mini" aria-hidden="true">
+          <svg class="seal-bg" viewBox="0 0 200 200">
+            <rect x="10" y="10" width="180" height="180" rx="28" fill="url(#sealGrad)" filter="url(#sealRough)" />
+            <rect x="24" y="24" width="152" height="152" rx="20" fill="none" stroke="#f7edda" stroke-width="7" filter="url(#sealRough)" opacity="0.92" />
+          </svg>
+          <span class="seal-glyph">इ</span>
+        </span>
+        <span class="brand-word">ISHU<small>SAINI</small></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Start a project</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn--nav" href="https://www.instagram.com/ishu_saini_9671/" target="_blank" rel="noopener" data-ig-link>
+          <svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg>
+          <span>DM on Instagram</span>
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="Mobile">
+      <a href="#services"><span>01</span> Services</a>
+      <a href="#work"><span>02</span> Work</a>
+      <a href="#process"><span>03</span> Process</a>
+      <a href="#contact"><span>04</span> Start a project</a>
+    </nav>
+    <div class="mobile-menu-foot">
+      <a class="btn btn--red" href="https://ig.me/m/ishu_saini_9671" target="_blank" rel="noopener" data-ig-dm>Open Instagram DM <span aria-hidden="true">↗</span></a>
+      <p>@ishu_saini_9671 · replies fast</p>
+    </div>
+  </div>
+
+  <main>
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="home" aria-label="Introduction">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="hero-sun"></span>
+        <span class="hero-haze"></span>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-art-parallax" id="heroParallax">
+          <img src="assets/hero-figure.webp" alt="" width="1208" height="1260" fetchpriority="high" />
+        </div>
+      </div>
+
+      <img class="hero-leaves" src="assets/leaves-spray.jpg" alt="" aria-hidden="true" width="340" height="1200" />
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
+
+      <div class="hero-inner">
+        <div class="hero-copy" id="heroCopy">
+          <div class="hero-kicker">
+            <span class="ping" aria-hidden="true"></span>
+            <span class="kicker-long">OPEN FOR PROJECTS · REPLIES FAST ON INSTAGRAM</span>
+            <span class="kicker-short">OPEN FOR PROJECTS</span>
+          </div>
+
+          <div class="hero-seal-row">
+            <div class="seal seal--hero" id="heroSeal" title="Tap the seal for a little chaos">
+              <svg class="seal-bg" viewBox="0 0 200 200" aria-hidden="true">
+                <rect x="10" y="10" width="180" height="180" rx="28" fill="url(#sealGrad)" filter="url(#sealRough)" />
+                <rect x="24" y="24" width="152" height="152" rx="20" fill="none" stroke="#f7edda" stroke-width="6" filter="url(#sealRough)" opacity="0.92" />
+              </svg>
+              <span class="seal-glyph" aria-hidden="true">इ</span>
+            </div>
+            <div class="hero-seal-note">
+              <span>THE ALTER EGO</span>
+              <span>WEB · VIDEO · CLIPPING · AI · AUTOMATION</span>
+            </div>
+          </div>
+
+          <h1 class="hero-title" id="heroTitle" aria-label="Ishu Saini">
+            <span class="hero-line" aria-hidden="true"><span class="hero-line-inner" data-split="ISHU">ISHU</span></span>
+            <span class="hero-line" aria-hidden="true"><span class="hero-line-inner" data-split="SAINI">SAINI</span><span class="hero-dot">.</span></span>
+          </h1>
+
+          <p class="hero-tagline">
+            Websites that <em>convert.</em> Edits that <em>retain.</em><br />
+            AI &amp; automations that <em>never sleep.</em>
+          </p>
+
+          <p class="hero-desc">
+            I'm Ishu Saini — a web developer, video editor, short-form clipper and AI automation builder. One creative partner to make your brand impossible to scroll past and your business run without the busywork.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn--ink btn--lg" href="https://ig.me/m/ishu_saini_9671" target="_blank" rel="noopener" data-ig-dm>
+              <svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg>
+              <span>Start a project on Instagram</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="btn btn--ghost-dark btn--lg" href="#work">
+              <span>See the work</span>
+              <span class="btn-arrow" aria-hidden="true">↓</span>
+            </a>
+          </div>
+
+          <ul class="hero-skills" aria-label="Core services">
+            <li>Web Development</li>
+            <li>Video Editing</li>
+            <li>Short-Form Clipping</li>
+            <li>AI Services</li>
+            <li>Automations</li>
+          </ul>
+        </div>
+
+        <div class="hero-hud" aria-hidden="true">
+          <div class="hud-item hud-rec"><span class="rec-dot"></span> REC <span id="timecode">00:00:00:00</span></div>
+          <div class="hud-item hud-scroll"><span>SCROLL TO PLAY</span><i></i></div>
+          <div class="hud-item hud-credit">ISHU.SAINI — SHOWREEL '26</div>
+        </div>
+      </div>
+
+      <!-- Reference-style live FX switches -->
+      <div class="hero-fx" role="group" aria-label="Hero visual effects">
+        <button class="fx-pill" id="fxQuality" type="button" aria-pressed="true">
+          <span class="fx-label">Graphics</span> <b id="fxQualityLabel">High</b>
+        </button>
+        <button class="fx-pill" id="fxRain" type="button" aria-pressed="true">
+          <span class="fx-dot" aria-hidden="true"></span> <span class="fx-label">Ink rain</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== TICKER ===================== -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span>Web Development</span><i>✦</i>
+          <span>Video Editing</span><i>✦</i>
+          <span>Short-Form Clipping</span><i>✦</i>
+          <span>AI Services</span><i>✦</i>
+          <span>Business Automation</span><i>✦</i>
+          <span>Landing Pages</span><i>✦</i>
+          <span>Motion &amp; Design</span><i>✦</i>
+        </div>
+        <div class="ticker-group">
+          <span>Web Development</span><i>✦</i>
+          <span>Video Editing</span><i>✦</i>
+          <span>Short-Form Clipping</span><i>✦</i>
+          <span>AI Services</span><i>✦</i>
+          <span>Business Automation</span><i>✦</i>
+          <span>Landing Pages</span><i>✦</i>
+          <span>Motion &amp; Design</span><i>✦</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== SERVICES ===================== -->
+    <section class="services section" id="services">
+      <div class="container">
+        <header class="section-head reveal">
+          <div class="section-head-left">
+            <p class="eyebrow"><span>01</span> // THE ARSENAL</p>
+            <h2 class="section-title">ONE CREATOR.<br /><em>FIVE WEAPONS.</em></h2>
+          </div>
+          <p class="section-lede">From the first pixel to the final follow-up, everything your brand needs to look sharp, move fast and sell smarter — without juggling five freelancers.</p>
+        </header>
+
+        <div class="services-grid">
+
+          <!-- 01 WEB -->
+          <article class="service service--web reveal" style="--d: 0ms">
+            <div class="service-top"><span class="service-num">01</span><span class="service-tag">WEB DEVELOPMENT</span></div>
+            <div class="service-visual mock-browser" aria-hidden="true">
+              <div class="mock-browser-bar">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span class="mock-url">yourbrand.com <b>↗</b></span>
+                <span class="mock-live"><i></i> LIVE</span>
+              </div>
+              <div class="mock-browser-body">
+                <img src="assets/projects/vanta-tunnel.jpg" alt="" loading="lazy" width="1536" height="1024" />
+                <span class="mock-float mock-float--a">LOADED IN A BLINK</span>
+                <span class="mock-float mock-float--b">MOBILE-FIRST · 60FPS</span>
+                <span class="mock-cursor" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#f7edda" stroke="#120d0b" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
+              </div>
+            </div>
+            <div class="service-body">
+              <h3>Sites that feel like events — and sell like machines.</h3>
+              <p>Custom-coded landing pages, business sites and web apps with buttery motion, sharp copy flow and a spine of clean, fast code.</p>
+              <ul class="chips" aria-label="Web development deliverables">
+                <li>Landing pages</li><li>Business sites</li><li>Portfolios</li><li>E-commerce</li><li>Web apps</li><li>Dashboards</li>
+              </ul>
+              <button class="text-link service-brief" type="button" data-service="Web Development">Put this in my brief <span aria-hidden="true">↗</span></button>
+            </div>
+          </article>
+
+          <!-- 02 VIDEO -->
+          <article class="service service--video reveal" style="--d: 90ms">
+            <div class="service-top"><span class="service-num">02</span><span class="service-tag">VIDEO EDITING</span></div>
+            <div class="service-visual mock-editor" aria-hidden="true">
+              <div class="mock-editor-bar">
+                <span class="mono">TIMELINE</span>
+                <span class="mono" id="timelineClock">00:00:42:18</span>
+                <span class="mock-chip">4K · 60</span>
+              </div>
+              <div class="mock-tracks">
+                <div class="track"><span class="track-label">TXT</span><div class="track-lane"><i style="--x: 6%; --w: 18%; --c: #e8412f"></i><i style="--x: 30%; --w: 14%; --c: #e8412f"></i><i style="--x: 52%; --w: 22%; --c: #d9a441"></i><i style="--x: 80%; --w: 12%; --c: #e8412f"></i></div></div>
+                <div class="track"><span class="track-label">V1</span><div class="track-lane"><i style="--x: 0%; --w: 22%; --c: #3a2a22"></i><i style="--x: 24%; --w: 16%; --c: #6b3222"></i><i style="--x: 42%; --w: 26%; --c: #2c2420"></i><i style="--x: 70%; --w: 14%; --c: #6b3222"></i><i style="--x: 86%; --w: 14%; --c: #3a2a22"></i></div></div>
+                <div class="track"><span class="track-label">A1</span><div class="track-lane lane-wave"><i style="--h: 34%"></i><i style="--h: 72%"></i><i style="--h: 48%"></i><i style="--h: 90%"></i><i style="--h: 56%"></i><i style="--h: 80%"></i><i style="--h: 38%"></i><i style="--h: 64%"></i><i style="--h: 92%"></i><i style="--h: 44%"></i><i style="--h: 70%"></i><i style="--h: 30%"></i><i style="--h: 82%"></i><i style="--h: 52%"></i><i style="--h: 66%"></i><i style="--h: 36%"></i><i style="--h: 76%"></i><i style="--h: 48%"></i><i style="--h: 60%"></i><i style="--h: 88%"></i><i style="--h: 40%"></i><i style="--h: 68%"></i></div></div>
+                <span class="playhead"></span>
+              </div>
+              <div class="mock-editor-foot">
+                <span class="mock-chip mock-chip--red">RETENTION MODE: ON</span>
+                <span class="mock-chip">CAPTIONS AUTO</span>
+              </div>
+            </div>
+            <div class="service-body">
+              <h3>Edits engineered for the second second.</h3>
+              <p>Long-form YouTube cuts, reels and brand films with rhythm, sound design, punchy captions and motion graphics that make “just one more” happen.</p>
+              <ul class="chips" aria-label="Video editing deliverables">
+                <li>YouTube long-form</li><li>Reels &amp; Shorts</li><li>Motion graphics</li><li>Colour &amp; sound</li><li>Subtitles</li><li>Thumbnails</li>
+              </ul>
+              <button class="text-link service-brief" type="button" data-service="Video Editing">Put this in my brief <span aria-hidden="true">↗</span></button>
+            </div>
+          </article>
+
+          <!-- 03 CLIPPING -->
+          <article class="service service--clip reveal" style="--d: 0ms">
+            <div class="service-top"><span class="service-num">03</span><span class="service-tag">SHORT-FORM CLIPPING</span></div>
+            <div class="service-visual mock-clips" aria-hidden="true">
+              <div class="clip-row">
+                <span class="clip-thumb"><i>▶</i></span>
+                <span class="clip-copy"><b>00:42</b><em>“The line nobody expected”</em></span>
+                <span class="clip-score">HOOK 9.4</span>
+              </div>
+              <div class="clip-row">
+                <span class="clip-thumb clip-thumb--alt"><i>▶</i></span>
+                <span class="clip-copy"><b>12:08</b><em>“The story that got real”</em></span>
+                <span class="clip-score">SAVE 8.8</span>
+              </div>
+              <div class="clip-row">
+                <span class="clip-thumb clip-thumb--hot"><i>▶</i></span>
+                <span class="clip-copy"><b>37:31</b><em>“The take nobody saw coming”</em></span>
+                <span class="clip-score">SHARE 9.1</span>
+              </div>
+              <div class="clips-count"><span>1 LONG VIDEO</span><b>→</b><span>30 CHANCES TO TRAVEL</span></div>
+            </div>
+            <div class="service-body">
+              <h3>One long video. Thirty chances to go viral.</h3>
+              <p>I mine podcasts, streams, interviews and webinars for the moments that make people stop, feel and share — then cut them into captioned, platform-ready clips.</p>
+              <ul class="chips" aria-label="Clipping deliverables">
+                <li>Podcast clips</li><li>Stream highlights</li><li>Hook-first captions</li><li>9:16 exports</li><li>Batch delivery</li>
+              </ul>
+              <button class="text-link service-brief" type="button" data-service="Short-Form Clipping">Put this in my brief <span aria-hidden="true">↗</span></button>
+            </div>
+          </article>
+
+          <!-- 04 AI -->
+          <article class="service service--ai reveal" style="--d: 90ms">
+            <div class="service-top"><span class="service-num">04</span><span class="service-tag">AI SERVICES</span></div>
+            <div class="service-visual mock-ai" aria-hidden="true">
+              <div class="ai-stage">
+                <span class="ai-ring ai-ring--1"></span>
+                <span class="ai-ring ai-ring--2"></span>
+                <span class="ai-orb">AI</span>
+                <span class="ai-spark ai-spark--1">✦</span>
+                <span class="ai-spark ai-spark--2">✦</span>
+                <span class="ai-bubble ai-bubble--user">Plan my week…</span>
+                <span class="ai-bubble ai-bubble--bot">Done. 3 tasks queued <b>✦</b></span>
+              </div>
+            </div>
+            <div class="service-body">
+              <h3>AI that actually does the work.</h3>
+              <p>Custom chatbots, AI-generated content, image / video / voice workflows and LLM-powered tools built around your business — not generic prompt packs.</p>
+              <ul class="chips" aria-label="AI deliverables">
+                <li>AI chatbots</li><li>AI content systems</li><li>AI image &amp; video</li><li>Voice &amp; avatars</li><li>Custom LLM tools</li>
+              </ul>
+              <button class="text-link service-brief" type="button" data-service="AI Services">Put this in my brief <span aria-hidden="true">↗</span></button>
+            </div>
+          </article>
+
+          <!-- 05 AUTOMATIONS -->
+          <article class="service service--auto reveal" style="--d: 180ms">
+            <div class="service-top"><span class="service-num">05</span><span class="service-tag">BUSINESS AUTOMATIONS</span></div>
+            <div class="service-visual mock-flow" aria-hidden="true">
+              <div class="flow-list">
+                <div class="flow-node"><span class="flow-ico">◉</span><span><b>NEW LEAD</b><em>from form, DM or ad</em></span><i class="flow-ok">captured</i></div>
+                <div class="flow-connector"><span></span></div>
+                <div class="flow-node"><span class="flow-ico">✦</span><span><b>AI QUALIFIES</b><em>intent, budget, urgency</em></span><i class="flow-ok">scored</i></div>
+                <div class="flow-connector"><span></span></div>
+                <div class="flow-node"><span class="flow-ico">↗</span><span><b>CRM + WHATSAPP</b><em>follow-up sent instantly</em></span><i class="flow-ok">routed</i></div>
+                <div class="flow-connector"><span></span></div>
+                <div class="flow-node flow-node--done"><span class="flow-ico">✓</span><span><b>MEETING BOOKED</b><em>you didn't lift a finger</em></span><i class="flow-ok">done</i></div>
+              </div>
+            </div>
+            <div class="service-body">
+              <h3>Your business, running while you sleep.</h3>
+              <p>I wire your forms, DMs, sheets, CRMs and AI tools into reliable automations that capture leads, follow up and keep operations moving without manual busywork.</p>
+              <ul class="chips" aria-label="Automation deliverables">
+                <li>Lead follow-up</li><li>WhatsApp &amp; email flows</li><li>CRM &amp; Sheets sync</li><li>Content pipelines</li><li>Reports</li>
+              </ul>
+              <button class="text-link service-brief" type="button" data-service="Automations">Put this in my brief <span aria-hidden="true">↗</span></button>
+            </div>
+          </article>
+        </div>
+
+        <div class="extras reveal" aria-label="More things I can help with">
+          <span class="extras-label">ALSO IN THE TOOLKIT</span>
+          <div class="extras-tags">
+            <span>Thumbnails</span><span>Brand kits</span><span>Content calendars</span><span>Social media management</span><span>Prompt engineering</span><span>AI consulting</span><span>Video ads</span><span>Product visuals</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== WORK ===================== -->
+    <section class="work section" id="work">
+      <div class="container">
+        <header class="section-head reveal">
+          <div class="section-head-left">
+            <p class="eyebrow eyebrow--dark"><span>02</span> // SELECTED WORK</p>
+            <h2 class="section-title">BUILT TO BE SEEN.<br /><em>ENGINEERED TO CONVERT.</em></h2>
+          </div>
+          <p class="section-lede">A few things I've designed, coded, edited and automated. Open any case file for the quick breakdown — then tell me which one you want for your brand.</p>
+        </header>
+
+        <div class="work-grid">
+
+          <!-- VANTA -->
+          <article class="project project--vanta reveal" data-project="vanta">
+            <button class="project-open" type="button" aria-label="Open case file: VANTA Motors"><span class="sr-only">Open case file: VANTA Motors</span></button>
+            <div class="project-preview">
+              <img src="assets/projects/vanta-hero.jpg" alt="VANTA Motors supercar hero — dark supercar with orange light trails" loading="lazy" width="1680" height="945" />
+              <div class="browser-bar">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span class="browser-url">vanta-motors.build</span>
+                <span class="browser-lock">↗</span>
+              </div>
+              <span class="project-flag">CONCEPT BUILD · 2026</span>
+            </div>
+            <div class="project-info">
+              <div class="project-meta"><span>WEB DESIGN</span><span>FRONTEND</span><span>MOTION</span></div>
+              <div class="project-title-row">
+                <h3>VANTA Motors</h3>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </div>
+              <p>A dark-luxury supercar site with a live build configurator, cinematic reveals and a reservation flow that feels like the car itself.</p>
+              <div class="project-tags"><span>React</span><span>Vite</span><span>Tailwind</span><span>Motion</span></div>
+            </div>
+          </article>
+
+          <!-- CLIPPULSE -->
+          <article class="project project--clippulse reveal" data-project="clippulse" style="--d: 100ms">
+            <button class="project-open" type="button" aria-label="Open case file: ClipPulse AI"><span class="sr-only">Open case file: ClipPulse AI</span></button>
+            <div class="project-preview preview--code">
+              <div class="cp-window">
+                <div class="cp-bar">
+                  <span class="dots"><i></i><i></i><i></i></span>
+                  <span class="cp-name">CLIPPULSE <b>AI</b></span>
+                  <span class="cp-status"><i></i> ANALYSING</span>
+                </div>
+                <div class="cp-body">
+                  <div class="cp-input"><span>🔗</span><span class="cp-url">youtube.com/watch?v=podcast-ep-42</span><span class="cp-btn">FIND CLIPS</span></div>
+                  <div class="cp-progress"><span></span></div>
+                  <div class="cp-meta"><span>TRANSCRIBING</span><span>GEMINI SCANNING FOR PEAKS</span><span>9:16 READY</span></div>
+                  <div class="cp-clips">
+                    <div class="cp-clip cp-clip--1"><span class="cp-score">94</span><b>“Nobody tells you this…”</b><em>00:42 → 01:07</em></div>
+                    <div class="cp-clip cp-clip--2"><span class="cp-score">88</span><b>“The part that changed everything”</b><em>12:08 → 12:41</em></div>
+                    <div class="cp-clip cp-clip--3"><span class="cp-score">91</span><b>“Wait for the last line”</b><em>37:31 → 37:58</em></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="project-info">
+              <div class="project-meta"><span>AI</span><span>VIDEO PIPELINE</span><span>FULL-STACK</span></div>
+              <div class="project-title-row">
+                <h3>ClipPulse AI</h3>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </div>
+              <p>Paste a YouTube link. ClipPulse transcribes it, finds the moments worth clipping and exports captioned shorts in 9:16, 16:9 or 1:1.</p>
+              <div class="project-tags"><span>Next.js</span><span>FastAPI</span><span>Gemini</span><span>Whisper</span><span>FFmpeg</span></div>
+            </div>
+          </article>
+
+          <!-- KIARA -->
+          <article class="project project--kiara reveal" data-project="kiara">
+            <button class="project-open" type="button" aria-label="Open case file: Kiara OS"><span class="sr-only">Open case file: Kiara OS</span></button>
+            <div class="project-preview preview--code">
+              <div class="kr-window">
+                <div class="kr-bar">
+                  <span class="kr-dots"><i></i><i></i><i></i></span>
+                  <span class="kr-name">KIARA <b>OS</b></span>
+                  <span class="kr-local"><i></i> LOCAL · PRIVATE</span>
+                </div>
+                <div class="kr-body">
+                  <div class="kr-orb-wrap">
+                    <span class="kr-ring kr-ring--1"></span>
+                    <span class="kr-ring kr-ring--2"></span>
+                    <span class="kr-orb"></span>
+                    <span class="kr-caption">10 AGENTS · 31 SKILLS</span>
+                  </div>
+                  <div class="kr-chat">
+                    <div class="kr-msg kr-msg--user">Morning briefing, Kiara.</div>
+                    <div class="kr-msg kr-msg--bot"><b>✦ Good morning, Ishu.</b><span>3 tasks queued. 2 automations ran overnight. 1 new lead scored &amp; routed.</span></div>
+                    <div class="kr-pills"><span>Memory</span><span>Voice</span><span>Research</span><span>Automations</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="project-info">
+              <div class="project-meta"><span>AI ASSISTANT</span><span>AUTOMATION</span><span>LOCAL-FIRST</span></div>
+              <div class="project-title-row">
+                <h3>Kiara OS</h3>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </div>
+              <p>A local-first personal AI that lives in the browser — with agents, skills, memory, voice and scheduled automations. No account. No backend.</p>
+              <div class="project-tags"><span>Vanilla JS</span><span>Web APIs</span><span>Local-first</span><span>LLM-ready</span></div>
+            </div>
+          </article>
+
+          <!-- AETHER -->
+          <article class="project project--aether reveal" data-project="aether" style="--d: 100ms">
+            <button class="project-open" type="button" aria-label="Open case file: AETHER.STUDIO"><span class="sr-only">Open case file: AETHER.STUDIO</span></button>
+            <div class="project-preview">
+              <img src="assets/projects/aether.jpg" alt="AETHER.STUDIO neon creative studio landing page with liquid WebGL background" loading="lazy" width="1600" height="1000" />
+              <div class="browser-bar">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span class="browser-url">aether.studio</span>
+                <span class="browser-lock">↗</span>
+              </div>
+              <span class="project-flag">CONCEPT BUILD · 2026</span>
+            </div>
+            <div class="project-info">
+              <div class="project-meta"><span>WEBGL</span><span>MOTION</span><span>BOOKING UX</span></div>
+              <div class="project-title-row">
+                <h3>AETHER.STUDIO</h3>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </div>
+              <p>A neon creative-studio landing page with a liquid shader background, magnetic 3D cards and an instant booking studio that writes its own ticket.</p>
+              <div class="project-tags"><span>WebGL</span><span>CSS Shaders</span><span>JavaScript</span><span>Kinetic UI</span></div>
+            </div>
+          </article>
+        </div>
+
+        <!-- SHORTS LAB -->
+        <div class="lab reveal" id="lab">
+          <div class="lab-head">
+            <div>
+              <p class="eyebrow eyebrow--dark"><span>SIDE B</span> // EDIT LAB</p>
+              <h3 class="lab-title">SHORT-FORM THAT <em>STOPS THUMBS.</em></h3>
+            </div>
+            <p class="lab-note">Concept cuts built to show pacing, captions and hook rhythm. <span>Imagine your footage here.</span></p>
+          </div>
+
+          <div class="lab-track">
+            <button class="phone" type="button" data-lab-service="Video Editing" aria-label="Add video editing to your brief: concept reel — Hook">
+              <span class="phone-screen phone-screen--1">
+                <span class="phone-top"><span>REEL 01</span><span>HOOK · 0–3s</span></span>
+                <span class="phone-caps">
+                  <span class="cap"><span>POV: you <b>almost scrolled.</b></span></span>
+                  <span class="cap"><span>Then the <b>edit hit.</b></span></span>
+                  <span class="cap"><span>Now you're <b>still here.</b></span></span>
+                </span>
+                <span class="phone-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="phone-foot"><span class="phone-avatar seal"><svg class="seal-bg" viewBox="0 0 200 200"><rect x="10" y="10" width="180" height="180" rx="28" fill="url(#sealGrad)" filter="url(#sealRough)"/><rect x="24" y="24" width="152" height="152" rx="20" fill="none" stroke="#f7edda" stroke-width="7" filter="url(#sealRough)" opacity=".92"/></svg><span class="seal-glyph">इ</span></span><span>@ishu_saini_9671</span><em>0:18</em></span>
+                <span class="phone-hover">ADD VIDEO EDITING TO MY BRIEF <b>↗</b></span>
+              </span>
+            </button>
+
+            <button class="phone" type="button" data-lab-service="Video Editing" aria-label="Add video editing to your brief: concept reel — Hold">
+              <span class="phone-screen phone-screen--2">
+                <span class="phone-top"><span>REEL 02</span><span>HOLD · 3–15s</span></span>
+                <span class="phone-caps">
+                  <span class="cap"><span><b>3 cuts.</b> 1 story.</span></span>
+                  <span class="cap"><span><b>Zero</b> dead air.</span></span>
+                  <span class="cap"><span>That's <b>retention.</b></span></span>
+                </span>
+                <span class="phone-retention"><span>WATCH TIME</span><i></i><b>↑</b></span>
+                <span class="phone-foot"><span class="phone-avatar seal"><svg class="seal-bg" viewBox="0 0 200 200"><rect x="10" y="10" width="180" height="180" rx="28" fill="url(#sealGrad)" filter="url(#sealRough)"/><rect x="24" y="24" width="152" height="152" rx="20" fill="none" stroke="#f7edda" stroke-width="7" filter="url(#sealRough)" opacity=".92"/></svg><span class="seal-glyph">इ</span></span><span>@ishu_saini_9671</span><em>0:27</em></span>
+                <span class="phone-hover">ADD VIDEO EDITING TO MY BRIEF <b>↗</b></span>
+              </span>
+            </button>
+
+            <button class="phone" type="button" data-lab-service="Video Editing" aria-label="Add video editing to your brief: concept reel — Payoff">
+              <span class="phone-screen phone-screen--3">
+                <span class="phone-top"><span>REEL 03</span><span>PAYOFF · 15–21s</span></span>
+                <span class="phone-caps">
+                  <span class="cap"><span>Your footage isn't <b>boring.</b></span></span>
+                  <span class="cap"><span>Your edit <b>is.</b></span></span>
+                  <span class="cap"><span>Let's <b>fix that.</b></span></span>
+                </span>
+                <span class="phone-icon" aria-hidden="true">✦</span>
+                <span class="phone-foot"><span class="phone-avatar seal"><svg class="seal-bg" viewBox="0 0 200 200"><rect x="10" y="10" width="180" height="180" rx="28" fill="url(#sealGrad)" filter="url(#sealRough)"/><rect x="24" y="24" width="152" height="152" rx="20" fill="none" stroke="#f7edda" stroke-width="7" filter="url(#sealRough)" opacity=".92"/></svg><span class="seal-glyph">इ</span></span><span>@ishu_saini_9671</span><em>0:21</em></span>
+                <span class="phone-hover">ADD VIDEO EDITING TO MY BRIEF <b>↗</b></span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MANIFESTO ===================== -->
+    <section class="manifesto" aria-label="Manifesto">
+      <div class="container manifesto-grid">
+        <blockquote class="manifesto-quote reveal">
+          <p>You don't need another agency. You need <em>one person</em> who gets it — and ships it.</p>
+        </blockquote>
+        <div class="manifesto-side reveal" style="--d: 120ms">
+          <div class="seal seal--small" aria-hidden="true">
+            <svg class="seal-bg" viewBox="0 0 200 200"><rect x="10" y="10" width="180" height="180" rx="28" fill="url(#sealGrad)" filter="url(#sealRough)"/><rect x="24" y="24" width="152" height="152" rx="20" fill="none" stroke="#f7edda" stroke-width="6" filter="url(#sealRough)" opacity=".92"/></svg>
+            <span class="seal-glyph">इ</span>
+          </div>
+          <p>That's the whole idea behind this studio: strategy, design, code, edit and automation under one roof — with one person accountable for how it all feels.</p>
+          <div class="manifesto-chips">
+            <span>Creators &amp; YouTubers</span><span>Coaches &amp; consultants</span><span>D2C brands</span><span>Startups &amp; SaaS</span><span>Agencies &amp; studios</span><span>Local businesses</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROCESS ===================== -->
+    <section class="process section" id="process">
+      <div class="container">
+        <div class="stats-band" aria-label="Studio at a glance">
+          <div class="stat reveal">
+            <div class="stat-num"><span data-count="5" data-pad="2">00</span></div>
+            <p>creative services<br />under one roof</p>
+          </div>
+          <div class="stat reveal" style="--d: 80ms">
+            <div class="stat-num"><span data-count="1" data-pad="2">00</span></div>
+            <p>direct line to the<br />person doing the work</p>
+          </div>
+          <div class="stat reveal" style="--d: 160ms">
+            <div class="stat-num"><span data-count="0" data-pad="2">00</span></div>
+            <p>middlemen, hand-offs<br />or telephone games</p>
+          </div>
+          <div class="stat reveal" style="--d: 240ms">
+            <div class="stat-num"><span data-count="24" data-pad="0">00</span><small>/7</small></div>
+            <p>automations on the clock<br />while you rest</p>
+          </div>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-intro">
+            <div class="process-sticky reveal">
+              <p class="eyebrow"><span>03</span> // THE METHOD</p>
+              <h2 class="section-title">FROM “HEY”<br />TO <em>LIVE.</em></h2>
+              <p class="section-lede">No 14-page proposals or disappearing acts. Just a clear path from your first DM to something you're proud to share.</p>
+              <div class="process-aside">
+                <div class="seal seal--mini" aria-hidden="true">
+                  <svg class="seal-bg" viewBox="0 0 200 200"><rect x="10" y="10" width="180" height="180" rx="28" fill="url(#sealGrad)" filter="url(#sealRough)"/><rect x="24" y="24" width="152" height="152" rx="20" fill="none" stroke="#f7edda" stroke-width="7" filter="url(#sealRough)" opacity=".92"/></svg>
+                  <span class="seal-glyph">इ</span>
+                </div>
+                <p>Not sure what you need yet? Ask my pocket assistant — it knows the studio inside out.</p>
+                <button class="btn btn--outline-light" type="button" data-open-bot>Chat with ISHU.AI <span aria-hidden="true">↗</span></button>
+              </div>
+            </div>
+          </div>
+
+          <ol class="process-steps" id="processSteps">
+            <li class="step reveal">
+              <span class="step-num">01</span>
+              <div class="step-body">
+                <span class="step-meta">DAY 0</span>
+                <h3>Slide into the DMs</h3>
+                <p>Tell me the goal, drop references, raw footage or the messy idea. I'll ask the right questions and tell you honestly what will move the needle.</p>
+              </div>
+            </li>
+            <li class="step reveal">
+              <span class="step-num">02</span>
+              <div class="step-body">
+                <span class="step-meta">DAY 1–2</span>
+                <h3>Blueprint &amp; clear quote</h3>
+                <p>You get the scope, timeline, deliverables and a fixed quote in plain language. No surprise invoices, no vague “it depends”.</p>
+              </div>
+            </li>
+            <li class="step reveal">
+              <span class="step-num">03</span>
+              <div class="step-body">
+                <span class="step-meta">THE MAKING</span>
+                <h3>Build, cut, wire</h3>
+                <p>Design, code, edit, clip, prompt and connect. You see real previews along the way and can steer before the final polish — never a black box.</p>
+              </div>
+            </li>
+            <li class="step reveal">
+              <span class="step-num">04</span>
+              <div class="step-body">
+                <span class="step-meta">LAUNCH DAY</span>
+                <h3>Polish &amp; launch</h3>
+                <p>We refine, test across devices and ship. Your site goes live, your clips get delivered, your automations switch on — and I make sure everything actually works.</p>
+              </div>
+            </li>
+            <li class="step reveal">
+              <span class="step-num">05</span>
+              <div class="step-body">
+                <span class="step-meta">AFTERCARE</span>
+                <h3>Stay sharp</h3>
+                <p>Need tweaks, new clips or another workflow? I'm one DM away. Optional care plans keep your site fast and your systems humming.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section class="contact section" id="contact">
+      <div class="contact-glow" aria-hidden="true"></div>
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <div class="reveal">
+            <p class="eyebrow eyebrow--dark"><span>04</span> // START A PROJECT</p>
+            <h2 class="section-title">YOUR NEXT BIG THING STARTS WITH A <em>DM.</em></h2>
+            <p class="contact-lede">No cold-email black holes. No ten-field forms. Pick what you need, I'll turn it into a ready-to-send brief, and we'll take it from there on Instagram.</p>
+          </div>
+
+          <div class="ig-card reveal" style="--d: 120ms">
+            <div class="ig-card-head">
+              <span class="ig-tile" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg>
+              </span>
+              <div>
+                <span class="ig-label">FASTEST WAY TO REACH ME</span>
+                <strong class="ig-handle">@ishu_saini_9671</strong>
+              </div>
+              <span class="ig-online"><i></i> DMs OPEN</span>
+            </div>
+            <p>Projects, collabs or “is this even possible?” questions — all welcome. I read and reply to my own DMs, so you're always talking to the person doing the work.</p>
+            <a class="btn btn--ink btn--full" href="https://ig.me/m/ishu_saini_9671" target="_blank" rel="noopener" data-ig-dm>
+              <span>Open Instagram DM</span><span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="ig-profile-link" href="https://www.instagram.com/ishu_saini_9671/" target="_blank" rel="noopener" data-ig-link>or peek at my profile first <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <div class="contact-alt reveal" style="--d: 180ms">
+            <span class="contact-alt-label">WHAT HAPPENS NEXT?</span>
+            <ol>
+              <li><b>You send the brief.</b> I reply with quick questions or a clear plan.</li>
+              <li><b>We lock scope &amp; timeline.</b> You get a fixed quote before anything starts.</li>
+              <li><b>I build, cut, wire &amp; launch.</b> You watch it come to life.</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- BRIEF BUILDER -->
+        <div class="builder reveal" id="builder" style="--d: 80ms">
+          <div class="builder-head">
+            <div class="seal seal--mini" aria-hidden="true">
+              <svg class="seal-bg" viewBox="0 0 200 200"><rect x="10" y="10" width="180" height="180" rx="28" fill="url(#sealGrad)" filter="url(#sealRough)"/><rect x="24" y="24" width="152" height="152" rx="20" fill="none" stroke="#f7edda" stroke-width="7" filter="url(#sealRough)" opacity=".92"/></svg>
+              <span class="seal-glyph">इ</span>
+            </div>
+            <div>
+              <h3>PROJECT BRIEF-O-MATIC</h3>
+              <p>Takes ~20 seconds. Zero awkward small talk.</p>
+            </div>
+            <span class="builder-step" id="builderStep">01 / 03</span>
+          </div>
+
+          <div class="b-group" data-step="1">
+            <div class="b-label"><span>01 · What do you need?</span><small>pick all that apply</small></div>
+            <div class="chips chips--select" id="chipServices" role="group" aria-label="Services needed">
+              <button type="button" class="chip-btn" data-value="Web Development" aria-pressed="false">Web Development</button>
+              <button type="button" class="chip-btn" data-value="Video Editing" aria-pressed="false">Video Editing</button>
+              <button type="button" class="chip-btn" data-value="Short-Form Clipping" aria-pressed="false">Short-Form Clipping</button>
+              <button type="button" class="chip-btn" data-value="AI Services" aria-pressed="false">AI Services</button>
+              <button type="button" class="chip-btn" data-value="Automations" aria-pressed="false">Automations</button>
+              <button type="button" class="chip-btn chip-btn--unsure" data-value="Not sure yet" data-exclusive="true" aria-pressed="false">Not sure yet — help me pick</button>
+            </div>
+          </div>
+
+          <div class="b-group" data-step="2">
+            <div class="b-label"><span>02 · What's the main goal?</span><small>pick one</small></div>
+            <div class="chips chips--select" id="chipGoal" role="group" aria-label="Main goal">
+              <button type="button" class="chip-btn" data-value="More views &amp; attention" aria-pressed="false">More views</button>
+              <button type="button" class="chip-btn" data-value="More leads &amp; sales" aria-pressed="false">More leads</button>
+              <button type="button" class="chip-btn" data-value="Saving time with automation" aria-pressed="false">Save time</button>
+              <button type="button" class="chip-btn" data-value="Launching fast" aria-pressed="false">Launch fast</button>
+              <button type="button" class="chip-btn" data-value="Looking world-class" aria-pressed="false">Look world-class</button>
+            </div>
+          </div>
+
+          <div class="b-group" data-step="3">
+            <div class="b-label"><span>03 · When do you want it live?</span><small>pick one</small></div>
+            <div class="chips chips--select" id="chipTimeline" role="group" aria-label="Timeline">
+              <button type="button" class="chip-btn" data-value="ASAP (let's talk)" aria-pressed="false">ASAP</button>
+              <button type="button" class="chip-btn" data-value="In 1–2 weeks" aria-pressed="false">1–2 weeks</button>
+              <button type="button" class="chip-btn" data-value="This month" aria-pressed="false">This month</button>
+              <button type="button" class="chip-btn" data-value="Just exploring for now" aria-pressed="false">Just exploring</button>
+            </div>
+          </div>
+
+          <div class="b-inputs">
+            <label class="b-field">
+              <span>Your name / brand <small>optional</small></span>
+              <input type="text" id="briefName" maxlength="36" placeholder="e.g. Alex / Nova Studio" autocomplete="name" />
+            </label>
+            <label class="b-field">
+              <span>One line about the idea <small>optional</small></span>
+              <input type="text" id="briefIdea" maxlength="110" placeholder="e.g. A cinematic site for my brand" />
+            </label>
+          </div>
+
+          <div class="dm-preview">
+            <div class="dm-preview-head"><span>YOUR FIRST DM — LIVE PREVIEW</span><i></i><span>EDITABLE AFTER COPY</span></div>
+            <div class="dm-bubble">
+              <p id="dmPreviewText">Hey Ishu! 👋 I found your portfolio and I want to build something cool. Not sure which service yet — can you help me figure it out?</p>
+              <span class="dm-time">now <i>♥</i></span>
+            </div>
+          </div>
+
+          <a class="btn btn--red btn--full btn--send" id="sendBrief" href="https://ig.me/m/ishu_saini_9671" target="_blank" rel="noopener" data-ig-dm>
+            <svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg>
+            <span id="sendBriefLabel">Copy brief &amp; open Instagram DM</span>
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+          <p class="builder-note" id="builderNote">Your brief gets copied to the clipboard — just paste it into the DM so I know exactly what you need.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="footer-marquee" aria-hidden="true">
+      <div class="footer-marquee-track">
+        <span>LET'S BUILD SOMETHING UNFORGETTABLE <i>✦</i> </span>
+        <span>LET'S BUILD SOMETHING UNFORGETTABLE <i>✦</i> </span>
+        <span>LET'S BUILD SOMETHING UNFORGETTABLE <i>✦</i> </span>
+        <span>LET'S BUILD SOMETHING UNFORGETTABLE <i>✦</i> </span>
+      </div>
+    </div>
+
+    <div class="container">
+      <a class="footer-giant" href="https://ig.me/m/ishu_saini_9671" target="_blank" rel="noopener" data-ig-dm>
+        <span class="footer-giant-small">GOT AN IDEA? DON'T SIT ON IT —</span>
+        <span class="footer-giant-big">SAY HI ON <em>INSTAGRAM</em> <b aria-hidden="true">↗</b></span>
+      </a>
+
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand brand--footer" href="#home" aria-label="Ishu Saini — back to top">
+            <span class="brand-seal seal seal--mini" aria-hidden="true">
+              <svg class="seal-bg" viewBox="0 0 200 200"><rect x="10" y="10" width="180" height="180" rx="28" fill="url(#sealGrad)" filter="url(#sealRough)"/><rect x="24" y="24" width="152" height="152" rx="20" fill="none" stroke="#f7edda" stroke-width="7" filter="url(#sealRough)" opacity=".92"/></svg>
+              <span class="seal-glyph">इ</span>
+            </span>
+            <span class="brand-word">ISHU<small>SAINI</small></span>
+          </a>
+          <p>Websites. Videos. Clips. AI. Automations. One creative partner for brands that want to be impossible to ignore.</p>
+          <div class="footer-status"><span class="ping"></span> OPEN FOR PROJECTS · <span id="istClock">IST --:--:--</span></div>
+        </div>
+
+        <nav class="footer-col" aria-label="Explore">
+          <h4>Explore</h4>
+          <a href="#services">Services</a>
+          <a href="#work">Selected work</a>
+          <a href="#lab">Edit lab</a>
+          <a href="#process">How it works</a>
+          <a href="#contact">Start a project</a>
+        </nav>
+
+        <div class="footer-col">
+          <h4>Weapons</h4>
+          <span>Web Development</span>
+          <span>Video Editing</span>
+          <span>Short-Form Clipping</span>
+          <span>AI Services</span>
+          <span>Business Automations</span>
+        </div>
+
+        <div class="footer-col">
+          <h4>Find me</h4>
+          <a href="https://www.instagram.com/ishu_saini_9671/" target="_blank" rel="noopener" data-ig-link>Instagram ↗</a>
+          <a href="https://ig.me/m/ishu_saini_9671" target="_blank" rel="noopener" data-ig-dm>Direct DM ↗</a>
+          <button type="button" class="footer-linkbtn" data-open-bot>Ask ISHU.AI ↗</button>
+          <a href="#home">Back to top ↑</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 ISHU SAINI. All rights reserved.</span>
+        <span>Made from scratch with HTML, CSS &amp; an unreasonable amount of chai.</span>
+        <span class="footer-ig">@ishu_saini_9671</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== CASE STUDY MODAL ===================== -->
+  <div class="modal" id="caseModal" aria-hidden="true">
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close case file">✕</button>
+      <div class="modal-visual" id="modalVisual"></div>
+      <div class="modal-body">
+        <p class="modal-meta" id="modalMeta">CASE FILE</p>
+        <h3 class="modal-title" id="modalTitle">Project</h3>
+        <p class="modal-tagline" id="modalTagline"></p>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-section">
+          <h4>WHAT'S INSIDE</h4>
+          <ul class="modal-list" id="modalList"></ul>
+        </div>
+        <div class="modal-section">
+          <h4>STACK &amp; TOOLS</h4>
+          <div class="modal-stack" id="modalStack"></div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn--red" id="modalCta" type="button"><span id="modalCtaLabel">Build something like this</span> <span aria-hidden="true">↗</span></button>
+          <button class="btn btn--ghost-dark" type="button" data-modal-close>Back to the work</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== POCKET ASSISTANT ===================== -->
+  <div class="bot" id="bot">
+    <button class="bot-launcher" id="botLauncher" type="button" aria-label="Open ISHU.AI assistant" aria-expanded="false" aria-controls="botPanel">
+      <span class="bot-launcher-seal seal" aria-hidden="true">
+        <svg class="seal-bg" viewBox="0 0 200 200"><rect x="10" y="10" width="180" height="180" rx="28" fill="url(#sealGrad)" filter="url(#sealRough)"/><rect x="24" y="24" width="152" height="152" rx="20" fill="none" stroke="#f7edda" stroke-width="7" filter="url(#sealRough)" opacity=".92"/></svg>
+        <span class="seal-glyph">इ</span>
+      </span>
+      <span class="bot-launcher-text"><b>ASK ISHU.AI</b><small>instant answers</small></span>
+      <span class="bot-launcher-dot" aria-hidden="true"></span>
+    </button>
+
+    <section class="bot-panel" id="botPanel" aria-hidden="true" aria-label="ISHU.AI assistant">
+      <header class="bot-head">
+        <span class="bot-head-seal seal" aria-hidden="true">
+          <svg class="seal-bg" viewBox="0 0 200 200"><rect x="10" y="10" width="180" height="180" rx="28" fill="url(#sealGrad)" filter="url(#sealRough)"/><rect x="24" y="24" width="152" height="152" rx="20" fill="none" stroke="#f7edda" stroke-width="7" filter="url(#sealRough)" opacity=".92"/></svg>
+          <span class="seal-glyph">इ</span>
+        </span>
+        <div class="bot-head-info">
+          <b>ISHU.AI</b>
+          <span><i></i> Online · instant answers · human on Instagram</span>
+        </div>
+        <button class="bot-close" id="botClose" type="button" aria-label="Close assistant">✕</button>
+      </header>
+
+      <div class="bot-messages" id="botMessages" aria-live="polite"></div>
+      <div class="bot-quick" id="botQuick"></div>
+
+      <form class="bot-form" id="botForm" autocomplete="off">
+        <input type="text" id="botInput" placeholder="Ask about services, pricing, timeline…" aria-label="Ask ISHU.AI a question" maxlength="160" />
+        <button type="submit" aria-label="Send message"><span aria-hidden="true">↑</span></button>
+      </form>
+      <p class="bot-disclaimer">Pocket assistant with pre-written answers. For the real human, tap <b>DM</b>.</p>
+    </section>
+  </div>
+
+  <!-- Toast stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
