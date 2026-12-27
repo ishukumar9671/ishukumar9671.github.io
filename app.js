@@ -882,22 +882,23 @@
   var isOpen = false;
 
   var CASES = {
-    vanta: {
+    alien: {
       meta: 'CASE FILE 01 — WEB DESIGN × FRONTEND × MOTION',
-      title: 'VANTA Motors',
-      tagline: 'A supercar site that feels like the car itself.',
-      desc: 'A dark-luxury concept build for a fictional supercar marque. The brief was simple: make a website feel like a night drive. Cinematic reveals, bold typography and a live configurator carry visitors from "whoa" to "reserve mine".',
+      title: 'The Alien Court',
+      tagline: 'A luxury township, told like an interactive digital almanac.',
+      desc: 'A cinematic digital almanac for The Alien Court — a 4.2-acre gated township in Ghaziabad by Care Group / Pratham Buildcon. Instead of a static brochure, visitors scroll through one long story: the hero film, 2, 3 & 4 BHK residences, amenities, specs, location and the full catalogue.',
       list: [
-        'Cinematic hero with cinematic car reveals',
-        'Live build configurator: colour, wheels & package',
-        'Spec panels with count-up stats',
-        'Reservation flow with instant summary',
-        'Fully responsive, motion-led layout'
+        'Film-style hero with site walkthrough and residence preview cards',
+        'Chaptered storytelling: residences, club & retail, living, specs, location, catalogue, legacy',
+        'Floor plans, amenities video, image galleries and brochure pages',
+        'Scroll progress, GSAP + Motion transitions and hover-rich cards',
+        'Book-a-visit enquiry flow with click-to-call',
+        'Responsive layout from mobile to wide desktop'
       ],
-      stack: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion', 'Component-driven UI'],
-      cta: 'Build a site like VANTA',
+      stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'GSAP', 'Motion'],
+      cta: 'Build a site like The Alien Court',
       service: 'Web Development',
-      visual: { type: 'image', src: 'assets/projects/vanta-hero.jpg', alt: 'VANTA Motors supercar hero', url: 'vanta-motors.build', flag: 'CONCEPT BUILD · 2026' }
+      visual: { type: 'image', src: 'assets/projects/alien-court.jpg', alt: 'The Alien Court — interactive digital almanac hero', url: 'the-alien-court.vercel.app', flag: 'LIVE BUILD · NEXT.JS' }
     },
     clippulse: {
       meta: 'CASE FILE 02 — AI × VIDEO PIPELINE × FULL-STACK',
@@ -934,8 +935,78 @@
       service: 'Automations',
       visual: { type: 'clone', selector: '.project--kiara .project-preview' }
     },
+    cutscene: {
+      meta: 'CASE FILE 04 — REAL-TIME AI × SPEECH × TRANSLATION',
+      title: 'CUTSCENE AI',
+      tagline: 'Every game. Every language. One experience.',
+      desc: 'CUTSCENE AI breaks language barriers in games without touching them. It captures game audio through Windows WASAPI loopback, transcribes speech with Faster-Whisper, translates with context memory and a gaming glossary, then streams dual subtitles into a transparent click-through overlay.',
+      list: [
+        'Real-time WASAPI loopback capture with voice-activity detection',
+        'Faster-Whisper speech recognition with automatic language ID',
+        'Context-aware translation: rolling memory, character names & gaming slang',
+        'Click-through Win32 subtitle overlay — Minimal, Cinematic, Gaming, Accessibility',
+        'Dual subtitles, F9 / F10 / F11 hotkeys and SRT, CSV, JSON export',
+        'Anti-cheat safe: no injection, no game edits, zero permanent audio retention'
+      ],
+      stack: ['Python', 'Faster-Whisper', 'WASAPI Loopback', 'CustomTkinter', 'Win32 Overlay', 'Translation APIs'],
+      cta: 'Build an AI tool like CUTSCENE',
+      service: 'AI Services',
+      visual: { type: 'clone', selector: '.project--cutscene .project-preview' }
+    },
+    blocky: {
+      meta: 'CASE FILE 05 — 3D ENGINE × MOTION × AI VIDEO',
+      title: 'Blocky Studio',
+      tagline: 'Blocky story shorts, rendered entirely in code.',
+      desc: 'Blocky Studio is a code-driven 3D story-video engine. Shots, sets, looks, camera paths, acting clips and lip-sync are declared in JSON, built procedurally in Three.js and rendered frame by frame with Remotion — made for vertical "In this world…" style story shorts.',
+      list: [
+        'Procedural blocky avatars: faces, hair, outfits & crowds',
+        'Modular sets and cinematic camera paths evaluated per frame',
+        'JSON shot lists: actors, acting clips, expressions and dialogue cues',
+        'Frame-exact Three.js rendering inside Remotion compositions',
+        'Story checker, storyboard and QA scripts in the pipeline',
+        '720 × 960 vertical output made for Shorts, Reels and TikTok'
+      ],
+      stack: ['Three.js', 'Remotion', 'React', 'TypeScript', 'Zod', 'TTS / SFX pipeline'],
+      cta: 'Make AI videos like Blocky Studio',
+      service: 'AI Services',
+      visual: { type: 'clone', selector: '.project--blocky .project-preview' }
+    },
+    videoedit: {
+      meta: 'CASE FILE 06 — VIDEO EDITING × SHORT-FORM × MOTION',
+      title: 'Short-Form Edits',
+      tagline: 'Cuts built for the scroll: hook, pace, caption, payoff.',
+      desc: 'A selection of recent vertical edits — a cinematic supercar edit, a one-colour real-estate reel and a viral-style creator reel. Each one is cut for the first second, graded scene to scene and captioned to be watched on mute.',
+      list: [
+        'One-colour reel with clean kinetic captions',
+        'Cinematic supercar edit with beat-matched cuts and grade',
+        'Viral-style creator reel with captions and sound design',
+        'Hook-first pacing with zero dead air',
+        '9:16 exports optimised for Reels, Shorts and TikTok'
+      ],
+      stack: ['Premiere Pro', 'After Effects', 'FFmpeg', 'Colour Grading', 'Sound Design'],
+      cta: 'Get edits like these',
+      service: 'Video Editing',
+      visual: { type: 'image', src: 'assets/projects/video-edit.jpg', alt: 'Collage of recent vertical edits — supercar edit, one-colour reel and viral-style creator reel', flag: 'REAL EDITS · 9:16' }
+    },
+    vanta: {
+      meta: 'CASE FILE 07 — WEB DESIGN × FRONTEND × MOTION',
+      title: 'VANTA Motors',
+      tagline: 'A supercar site that feels like the car itself.',
+      desc: 'A dark-luxury concept build for a fictional supercar marque. The brief was simple: make a website feel like a night drive. Cinematic reveals, bold typography and a live configurator carry visitors from "whoa" to "reserve mine".',
+      list: [
+        'Cinematic hero with cinematic car reveals',
+        'Live build configurator: colour, wheels & package',
+        'Spec panels with count-up stats',
+        'Reservation flow with instant summary',
+        'Fully responsive, motion-led layout'
+      ],
+      stack: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion', 'Component-driven UI'],
+      cta: 'Build a site like VANTA',
+      service: 'Web Development',
+      visual: { type: 'image', src: 'assets/projects/vanta-hero.jpg', alt: 'VANTA Motors supercar hero', url: 'vanta-motors.build', flag: 'CONCEPT BUILD · 2026' }
+    },
     aether: {
-      meta: 'CASE FILE 04 — WEBGL × MOTION × BOOKING UX',
+      meta: 'CASE FILE 08 — WEBGL × MOTION × BOOKING UX',
       title: 'AETHER.STUDIO',
       tagline: 'A creative studio site that feels like liquid light.',
       desc: 'A neon creative-studio landing page built around a liquid shader background, magnetic 3D cards and an instant booking studio. Every scroll was designed to feel like motion design, not a static page.',
@@ -975,11 +1046,13 @@
         var img = document.createElement('img');
         img.src = d.visual.src; img.alt = d.visual.alt || d.title;
         visual.appendChild(img);
-        var bar = document.createElement('div');
-        bar.className = 'browser-bar';
-        bar.innerHTML = '<span class="dots"><i></i><i></i><i></i></span><span class="browser-url"></span><span class="browser-lock">↗</span>';
-        bar.querySelector('.browser-url').textContent = d.visual.url || '';
-        visual.appendChild(bar);
+        if (d.visual.url) {
+          var bar = document.createElement('div');
+          bar.className = 'browser-bar';
+          bar.innerHTML = '<span class="dots"><i></i><i></i><i></i></span><span class="browser-url"></span><span class="browser-lock">↗</span>';
+          bar.querySelector('.browser-url').textContent = d.visual.url;
+          visual.appendChild(bar);
+        }
         if (d.visual.flag) {
           var flag = document.createElement('span');
           flag.className = 'project-flag'; flag.textContent = d.visual.flag;
@@ -1131,8 +1204,8 @@
     },
     {
       id: 'work',
-      re: /\bwork\b|portfolio|projects?|case stud|samples?|examples?|vanta|clippulse|kiara|aether|show me/i,
-      reply: "Four builds worth a look:\n• **VANTA Motors** — dark-luxury supercar site with a live configurator\n• **ClipPulse AI** — paste a YouTube link, get scored captioned clips\n• **Kiara OS** — local-first personal AI with agents, memory & automations\n• **AETHER.STUDIO** — neon WebGL-style studio landing page\n\nScroll to **Selected Work** and tap any card for the full case file.",
+      re: /\bwork\b|portfolio|projects?|case stud|samples?|examples?|vanta|clippulse|kiara|aether|cutscene|blocky|alien court|show me/i,
+      reply: "Real builds worth a look:\n• **The Alien Court** — cinematic real-estate digital almanac (Next.js)\n• **CUTSCENE AI** — real-time in-game dialogue translator with a click-through overlay\n• **Blocky Studio** — code-rendered 3D story shorts with Three.js + Remotion\n• **ClipPulse AI** — paste a YouTube link, get scored captioned clips\n• **Kiara OS** — local-first personal AI with agents, memory & automations\n• **Short-Form Edits** — supercar, one-colour and viral-style vertical reels\n\nScroll to **Selected Work** and tap any card for the full case file.",
       quick: ['Websites', 'AI services', 'Video editing']
     },
     {

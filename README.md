@@ -37,8 +37,8 @@ python -m http.server 8080
 1. **Preloader → Hero** — animated counter, split-letter title reveal, hooded character + maple leaves + live "ink rain" particle canvas. Toggles: `Graphics High/Lite` and `Ink rain` (top right). Click the seal for a particle burst.
 2. **Ticker** — scrolling strip of services.
 3. **01 // The Arsenal** — five service cards (Web Development, Video Editing, Short-Form Clipping, AI Services, Business Automations), each with a live CSS mockup and a **Put this in my brief ↗** button that pre-fills the Brief-o-Matic.
-4. **02 // Selected Work** — four case files: VANTA Motors, ClipPulse AI, Kiara OS, AETHER.STUDIO. Click any card for the full case-file modal.
-5. **Side B // Edit Lab** — three concept reel phones with cycling captions (clearly labelled as concept cuts, not client work).
+4. **02 // Selected Work** — eight case files: The Alien Court, ClipPulse AI, Kiara OS, CUTSCENE AI, Blocky Studio, Short-Form Edits, VANTA Motors and AETHER.STUDIO (the last two clearly labelled concept builds). Click any card for the full case-file modal.
+5. **Side B // Edit Lab** — three phones showing real frames from recent vertical edits (supercar edit, one-colour real-estate reel, viral-style creator reel).
 6. **Manifesto + stats band** — "one person, zero middlemen" positioning.
 7. **03 // The Method** — five-step process with a scroll-lit timeline.
 8. **04 // Start a project** — Instagram contact card + **Project Brief-o-Matic**: pick services / goal / timeline, type a name and an idea, and it writes a ready-to-send DM. One tap copies the brief and opens Instagram DM (`ig.me`).
@@ -113,9 +113,11 @@ Because it is a static site, it also works on Netlify or Cloudflare Pages with z
 ## Asset notes
 
 - **Hero character & maple leaves** — cropped from a frame of the reference MP4 the client supplied, so the hero keeps that exact moody anime look. They are compressed as `assets/hero-figure.webp` and `assets/leaves-spray.jpg`.
+- **The Alien Court** — `assets/projects/alien-court.jpg` is a real screenshot of the live build at `the-alien-court.vercel.app`.
+- **Short-Form Edits & Edit Lab** — `assets/projects/edit-car.jpg`, `edit-onecolour.jpg` and `edit-viral.jpg` are real frames pulled from Ishu's recent edit files; `video-edit.jpg` is a collage of those three frames.
 - **VANTA Motors images** — `vanta-hero.jpg` and `vanta-tunnel.jpg` are renders from the existing VANTA supercar concept project.
 - **AETHER.STUDIO** — `aether.jpg` is a real screenshot of the earlier AETHER.STUDIO site.
-- **Edit Lab phones** — pure CSS gradients and type, no stock footage. They are animated concept cuts showing pacing, caption rhythm and hooks.
+- **CUTSCENE AI & Blocky Studio** — reproduced as live HTML/CSS mockups inside the page (not images), so they stay crisp at any size.
 - **ClipPulse AI & Kiara OS** — reproduced as live HTML/CSS mockups inside the page (not images), so they stay crisp at any size.
 - **Fonts** — Bebas Neue, Instrument Serif, Space Grotesk, JetBrains Mono and Yatra One (all SIL Open Font License), self-hosted in `assets/fonts/` for fast loading with no third-party requests.
 
