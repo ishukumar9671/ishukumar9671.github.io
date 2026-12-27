@@ -2,7 +2,7 @@
 
 A cinematic, single-page portfolio for **Ishu Saini** (web developer, video editor, short-form clipper, AI & automation builder). Pure HTML, CSS and vanilla JavaScript — no frameworks, no build step, no external CDN calls. Fonts, images and scripts are all local.
 
-**Live site:** https://ishukumar9671.github.io/
+**Live site:** https://ishukumar9671.vercel.app/ · https://ishukumar9671.github.io/
 
 ---
 
@@ -80,8 +80,10 @@ The site is deployed in two places:
 
 | Host | URL | How it updates |
 | --- | --- | --- |
-| **Vercel** | https://portfolio-ten-phi-ppiqnzmpnw.vercel.app | Manual CLI deploy from this folder (see below). |
+| **Vercel** | https://ishukumar9671.vercel.app/ | Manual CLI deploy from this folder (see below). |
 | **GitHub Pages** | https://ishukumar9671.github.io/ | Automatically on every push to `main`. |
+
+> Custom domain `ishukumar.is-a-good.dev` is registered and attached to the Vercel project; it goes live once the is-a-good.dev pull request is merged.
 
 ### Vercel
 
